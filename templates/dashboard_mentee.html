@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>My Dashboard</h2>
+        <a href="{{ url_for('list_mentors') }}" class="btn">Find a Mentor</a>
+    </div>
+
+    <h3>Active Requests</h3>
+    {% if current_user.sent_requests %}
+    <div style="display: grid; gap: 15px;">
+        {% for req in current_user.sent_requests %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between;">
+                <h4>{{ req.mentor.name }} - {{ req.mentor.mentor_profile.domain }}</h4>
+                <span class="badge"
+                    style="background-color: {% if req.status == 'Pending' %}#f59e0b{% elif req.status == 'Accepted' %}#10b981{% else %}#ef4444{% endif %};">
+                    {{ req.status }}
+                </span>
+            </div>
+            <p><strong>Goal:</strong> {{ req.goal }}</p>
+            <p><strong>Preferred Date:</strong> {{ req.preferred_date }}</p>
+            {% if req.feedback %}
+            <div class="reply-card">
+                <p><strong>Mentor Response:</strong> {{ req.feedback }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No active mentorship requests.</p>
+    {% endif %}
+</div>
+{% endblock %}

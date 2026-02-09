@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Available Mentors</h2>
+    <p>Connect with someone who's been where you want to go.</p>
+
+    <div
+        style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 30px;">
+        {% for mentor in mentors %}
+        <div class="card">
+            <h3>{{ mentor.name }}</h3>
+            <p><strong>Domain:</strong> {{ mentor.mentor_profile.domain if mentor.mentor_profile else 'Not set' }}</p>
+            <p><strong>Experience:</strong> {{ mentor.mentor_profile.years_experience if mentor.mentor_profile else '0'
+                }} years</p>
+            <p style="margin-bottom: 15px;">{{ mentor.mentor_profile.bio[:100] }}...</p>
+
+            <a href="{{ url_for('request_mentorship', mentor_id=mentor.id) }}" class="btn">Request Mentorship</a>
+        </div>
+        {% else %}
+        <p>No mentors found matching your search.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Mentor Dashboard</h2>
+        <a href="{{ url_for('edit_profile') }}" class="btn">{% if current_user.mentor_profile %}Edit Profile{% else
+            %}Create Profile{% endif %}</a>
+    </div>
+
+    {% if not current_user.mentor_profile %}
+    <p style="color: red;">Create your profile to be discovered by mentees.</p>
+    {% endif %}
+
+    <h3>Incoming Requests</h3>
+    {% if current_user.received_requests %}
+    <div style="display: grid; gap: 15px;">
+        {% for req in current_user.received_requests %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between;">
+                <h4>Request from {{ req.mentee.name }}</h4>
+                <span class="badge"
+                    style="background-color: {% if req.status == 'Pending' %}#f59e0b{% elif req.status == 'Accepted' %}#10b981{% else %}#ef4444{% endif %};">
+                    {{ req.status }}
+                </span>
+            </div>
+            <p><strong>Goal:</strong> {{ req.goal }}</p>
+            <p><strong>Preferred Date:</strong> {{ req.preferred_date }}</p>
+
+            <div style="margin-top: 10px;">
+                {% if req.status == 'Pending' %}
+                <a href="{{ url_for('update_request', req_id=req.id, action='accept') }}" class="btn"
+                    style="background-color: var(--success-color);">Accept</a>
+                <a href="{{ url_for('update_request', req_id=req.id, action='reject') }}" class="btn"
+                    style="background-color: var(--danger-color);">Reject</a>
+                {% elif req.status == 'Accepted' %}
+                <form action="{{ url_for('complete_session', req_id=req.id) }}" method="POST">
+                    <textarea name="feedback" placeholder="Leave feedback..." required
+                        style="margin-bottom: 5px;"></textarea>
+                    <button type="submit" class="btn">Complete Session</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No requests received yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

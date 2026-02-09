@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h1
+        style="font-size: 3rem; margin-bottom: 20px; background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Find Your NorthStar
+    </h1>
+    <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;">
+        A decentralized mentorship platform connecting aspiring professionals with industry experts through transparent,
+        goal-oriented sprints.
+    </p>
+
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; text-align: left;">
+        <div class="card">
+            <h3>For Mentees</h3>
+            <p style="color: var(--text-secondary);">Find verified mentors, set clear goals, and track your progress
+                with on-chain reputation (coming soon).</p>
+            <a href="{{ url_for('register') }}" class="btn">Find a Mentor</a>
+        </div>
+        <div class="card">
+            <h3>For Mentors</h3>
+            <p style="color: var(--text-secondary);">Give back to the community, build your reputation, and earn
+                verifiable proof of impact.</p>
+            <a href="{{ url_for('register') }}" class="btn-outline">Become a Mentor</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

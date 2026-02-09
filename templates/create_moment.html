@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Post a Career Moment</h2>
+    <form method="POST" action="">
+        <div style="margin-bottom: 15px;">
+            <label>Title</label>
+            <input type="text" name="title" required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>The Dilemma</label>
+            <textarea name="description" rows="4" required></textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Background (Optional)</label>
+            <textarea name="background" rows="2"></textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Urgency</label>
+            <select name="urgency">
+                <option value="Normal">Normal</option>
+                <option value="Urgent">Urgent</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Post Moment</button>
+    </form>
+</div>
+{% endblock %}

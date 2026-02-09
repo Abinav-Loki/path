@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card">
+        <h2>Mentor Profile</h2>
+        <form method="POST" action="">
+            <div class="form-group">
+                <label for="domain">Domain (e.g., Frontend, AI, Blockchain)</label>
+                <input type="text" id="domain" name="domain" value="{{ profile.domain if profile else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="experience">Experience (Years)</label>
+                <input type="number" id="experience" name="experience"
+                    value="{{ profile.experience_years if profile else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="availability">Availability (e.g., Weekends, Mon-Fri 6PM)</label>
+                <input type="text" id="availability" name="availability"
+                    value="{{ profile.availability if profile else '' }}" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Save Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

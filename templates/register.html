@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card">
+        <h2>Create Account</h2>
+        <form method="POST" action="">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="role">I am a...</label>
+                <select id="role" name="role" required>
+                    <option value="mentee">Mentee (Student/Learner)</option>
+                    <option value="mentor">Mentor (Professional)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Register</button>
+        </form>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);">
+            Already have an account? <a href="{{ url_for('login') }}" style="color: var(--accent-color);">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div style="margin-bottom: 2rem;">
+        <h1
+            style="background: linear-gradient(to right, #10b981, #3b82f6); -webkit-background-clip: text; color: transparent;">
+            Mentor Dashboard</h1>
+        <p style="color: var(--text-secondary);">Here are urgent career moments that need your lived experience.</p>
+    </div>
+
+    <div class="feed-grid">
+        {% for moment in moments %}
+        <div class="card"
+            style="border-left: 4px solid {% if moment.urgency == 'Urgent' %}var(--danger-color){% else %}var(--success-color){% endif %};">
+            <div style="display: flex; justify-content: space-between;">
+                <span class="badge"
+                    style="background: {% if moment.urgency == 'Urgent' %}rgba(239, 68, 68, 0.2){% else %}rgba(16, 185, 129, 0.2){% endif %}; color: {% if moment.urgency == 'Urgent' %}var(--danger-color){% else %}var(--success-color){% endif %};">
+                    {{ moment.urgency }}
+                </span>
+                <span style="font-size: 0.8rem; color: #666;">Posted by Anonymous Student</span>
+            </div>
+            <h3 style="margin: 10px 0;">
+                <a href="{{ url_for('view_moment', moment_id=moment.id) }}"
+                    style="color: var(--text-primary); text-decoration: none;">{{ moment.title }}</a>
+            </h3>
+            <p style="color: var(--text-secondary);">{{ moment.description[:150] }}...</p>
+            <div style="margin-top: 15px;">
+                <a href="{{ url_for('view_moment', moment_id=moment.id) }}" class="btn btn-primary"
+                    style="width: 100%; display: block; text-align: center;">Share Experience</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card" style="grid-column: 1/-1; text-align: center;">
+            <p>No open moments right now. Great job!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

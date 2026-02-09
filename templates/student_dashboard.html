@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1
+            style="background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; color: transparent;">
+            Welcome, {{ current_user.name }}!</h1>
+        <a href="{{ url_for('create_moment') }}" class="btn btn-primary">Post Your Moment</a>
+    </div>
+
+    <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">Your Career Moments</h3>
+
+    {% if my_moments %}
+    <div class="feed-grid">
+        {% for moment in my_moments %}
+        <div class="card"
+            style="border-left: 4px solid {% if moment.urgency == 'Urgent' %}var(--danger-color){% else %}var(--success-color){% endif %};">
+            <div style="display: flex; justify-content: space-between;">
+                <span class="badge"
+                    style="background: {% if moment.urgency == 'Urgent' %}rgba(239, 68, 68, 0.2){% else %}rgba(16, 185, 129, 0.2){% endif %}; color: {% if moment.urgency == 'Urgent' %}var(--danger-color){% else %}var(--success-color){% endif %};">
+                    {{ moment.urgency }}
+                </span>
+                <span style="font-size: 0.8rem; color: #666;">{{ moment.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <h3 style="margin: 10px 0;">
+                <a href="{{ url_for('view_moment', moment_id=moment.id) }}"
+                    style="color: var(--text-primary); text-decoration: none;">{{ moment.title }}</a>
+            </h3>
+            <p style="color: var(--text-secondary);">{{ moment.description[:100] }}...</p>
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span class="badge" style="background: #333; color: #aaa;">{{ moment.status }}</span>
+                <a href="{{ url_for('view_moment', moment_id=moment.id) }}"
+                    style="color: var(--accent-color); font-size: 0.9rem;">View Replies &rarr;</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 40px;">
+        <p>You haven't posted any moments yet.</p>
+        <a href="{{ url_for('create_moment') }}" class="btn btn-primary" style="margin-top: 10px;">Post Your First
+            Moment</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

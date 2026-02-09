@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="{{ url_for('index') }}"
+    style="color: var(--text-secondary); text-decoration: none; display: inline-block; margin-bottom: 20px;">&larr; Back
+    to Feed</a>
+
+<!-- The Moment -->
+<div class="moment-card"
+    style="border-left: 5px solid {% if moment.urgency == 'Urgent' %}#ef4444{% else %}#4f46e5{% endif %};">
+    <h1>{{ moment.title }}</h1>
+    <div style="margin-bottom: 20px;">
+        <span class="meta-tag {{ 'tag-urgent' if moment.urgency == 'Urgent' else 'tag-normal' }}">{{ moment.urgency
+            }}</span>
+        <span class="meta-tag {{ 'tag-resolved' if moment.status == 'Resolved' else 'tag-normal' }}">{{ moment.status
+            }}</span>
+        <span style="font-size: 0.9rem; color: #666;">Posted by {% if moment.author.role == 'student' %}Anonymous
+            Student{% else %}{{ moment.author.name }}{% endif %} · {{ moment.created_at.strftime('%B %d, %Y') }}</span>
+    </div>
+
+    <p style="font-size: 1.1rem;"><strong>The Dilemma:</strong><br>{{ moment.description }}</p>
+    {% if moment.background %}
+    <p style="background: #f9fafb; padding: 15px; border-radius: 8px;"><strong>Background Context:</strong><br>{{
+        moment.background }}</p>
+    {% endif %}
+
+    {% if current_user.id == moment.author_id and moment.status == 'Open' %}
+    <a href="{{ url_for('resolve_moment', moment_id=moment.id) }}" class="btn"
+        style="background-color: var(--resolved-color); margin-top: 10px; display: inline-block;">Mark as Resolved</a>
+    {% endif %}
+</div>
+
+<!-- AI Suggestions -->
+{% if similar_moments %}
+<div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+    <h4 style="margin-top: 0; color: #166534;">💡 similar moments found by AI</h4>
+    <ul style="margin: 0; padding-left: 20px;">
+        {% for m in similar_moments %}
+        <li><a href="{{ url_for('view_moment', moment_id=m.id) }}" style="color: #15803d;">{{ m.title }}</a> (Resolved)
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Lived Experience Replies -->
+<h3 style="margin-top: 40px;">{{ moment.replies|length }} Lived Experiences Shared</h3>
+
+{% for reply in moment.replies %}
+<div class="reply-card">
+    <p style="font-weight: bold; color: var(--accent-color);">Thinking back...</p>
+    <p><strong>The Decision Made:</strong> {{ reply.decision_made }}</p>
+    <p><strong>The Story:</strong> {{ reply.content }}</p>
+    {% if reply.mistake_warning %}
+    <p style="color: #b91c1c; background: #fef2f2; padding: 10px; border-radius: 4px;"><strong>⚠️ One
+            Mistake/Warning:</strong> {{ reply.mistake_warning }}</p>
+    {% endif %}
+    <div class="text-muted" style="margin-top: 10px; text-align: right;">
+        Shared by {{ reply.mentor.name }}
+    </div>
+</div>
+{% else %}
+<p class="text-muted">No replies yet. Be the first to share your experience.</p>
+{% endfor %}
+
+<!-- Reply Form -->
+{% if current_user.is_authenticated and current_user.id != moment.author_id %}
+<div style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+    <h3>Share Your Validated Experience</h3>
+    <p class="text-muted">No advice. Just what you did, what happened, and what you learned.</p>
+    <form action="{{ url_for('reply_moment', moment_id=moment.id) }}" method="POST">
+        <label>What decision did you make in a similar spot?</label>
+        <input type="text" name="decision" required placeholder="e.g. I took the job..." style="margin-bottom: 10px;">
+
+        <label>What happened? (The Story)</label>
+        <textarea name="content" rows="4" required placeholder="Share the outcome..."></textarea>
+
+        <label>One mistake or warning?</label>
+        <input type="text" name="mistake" placeholder="e.g. I didn't negotiate salary...">
+
+        <button type="submit" class="btn">Post Experience</button>
+    </form>
+</div>
+{% endif %}
+
+{% endblock %}

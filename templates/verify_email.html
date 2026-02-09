@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container" style="text-align: center;">
+    <div class="card">
+        <h2 style="color: var(--accent-color);">Please Verify Your Email</h2>
+        <p>We have sent a verification link to your email address.</p>
+        <p class="text-muted">Check the terminal console if you are running this locally!</p>
+        <p>You cannot post or reply until you verify.</p>
+        <div
+            style="margin-top: 20px; padding: 10px; background: #f3f4f6; border-radius: 4px; font-family: monospace; font-size: 0.8rem; color: #555;">
+            [Mock Email Server] Link has been printed to the application logs.
+        </div>
+    </div>
+</div>
+{% endblock %}
